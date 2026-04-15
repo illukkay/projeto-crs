@@ -23,4 +23,10 @@ public class FuncionarioService {
        return repository.lerTodos();
     }
     
+    public FuncionarioBEAN LerId(int id) {
+        return repository.lerId(id);
+    }
+    
+    
 }
+
