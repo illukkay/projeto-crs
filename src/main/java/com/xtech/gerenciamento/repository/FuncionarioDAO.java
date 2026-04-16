@@ -74,7 +74,64 @@ public class FuncionarioDAO {
         }
         return funcionario;
     }
+     
+     public void salvar(FuncionarioBEAN sl){
+     
+        try{
+            Connection conn = Conexao.conectar();
+            PreparedStatement stmt = null;
+
+            
+            stmt = conn.prepareStatement("UPDATE funcionario SET nome = ?, cargo = ?, departamento = ?, email = ?, data_contratacao = ? WHERE id = ?");
     
+           stmt.setString(1, sl.getNome());
+           stmt.setString(2, sl.getCargo());     
+           stmt.setString(3, sl.getDepartamento());  
+           stmt.setString(4, sl.getEmail()); 
+           stmt.setDate(5, sl.getDataContratacao());
+           stmt.setInt(6, sl.getId());
+              
+           stmt.executeUpdate();
+            
+        }catch (SQLException e){
+           e.printStackTrace();
+        }
+
+     } 
+      public void criar(FuncionarioBEAN sl){
+     
+        try{
+            Connection conn = Conexao.conectar();
+            PreparedStatement stmt = null;
+
+            
+            stmt = conn.prepareStatement("INSERT INTO funcionario (nome, cargo, departamento, email, data_contratacao) VALUES (?, ?, ?, ?, ?)");
     
+           stmt.setString(1, sl.getNome());
+           stmt.setString(2, sl.getCargo());     
+           stmt.setString(3, sl.getDepartamento());  
+           stmt.setString(4, sl.getEmail()); 
+           stmt.setDate(5, sl.getDataContratacao());
+          
+              
+           stmt.executeUpdate();
+            
+        }catch (SQLException e){
+           e.printStackTrace();
+        }
+
+     } 
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
   
 }

@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
@@ -29,18 +31,27 @@ public class FuncionarioController {
         model.addAttribute("lista", lista);
         return "funcionarios";
     }
-    
-    
-    
+      
     @GetMapping("/perfil")
     public String getId(@RequestParam Integer id, Model model){
        FuncionarioBEAN funcionario = service.LerId(id);
         model.addAttribute("id",funcionario);
-        return "perfil";
-   
-        
+        return "perfil";    
     }
-      
+    
+    @PostMapping("/salvar")
+    public String salvarDados(@ModelAttribute FuncionarioBEAN funcionario) {
+        service.salvar(funcionario); 
+        return "redirect:/funcionarios";
+    }
+   @PostMapping("/criar")
+    public String criarUsuario(@ModelAttribute FuncionarioBEAN cu) {
+        service.criar(cu); 
+        return "redirect:/funcionarios";
+    }
+    
+    
+    
 }
 
 

@@ -10,6 +10,30 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
+        <header>
+            <nav>
+            <a href="/funcionarios">Voltar</a>
+            </nav>
+        </header>
+        <main>
+            <h2>Editar Dados</h2>
+            
+            <form th:action="@{salvar}"th:object="${id}" method="post">
+            <input type="hidden" th:field="*{id}"/><br />
+            <label> Nome:</label>
+            <input type="text" th:field="*{nome}" ><br />
+            <label> Cargo:</label>
+            <input type="text" th:field="*{cargo}" ><br />
+            <label>Departamento:</label>
+            <input type="text" th:field="*{departamento}" ><br />
+            <label>E-mail:</label>
+            <input type="email" th:field="*{email}" ><br />
+            <label>Data da Contratação:</label> 
+            <input type="date" th:field="*{dataContratacao}" ><br />
+            <button type="submit">Salvar</button>
+               
+            </form>
+        </main>
         <table>
             <tr>
                 <th> Id </th>

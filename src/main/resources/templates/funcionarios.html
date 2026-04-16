@@ -28,9 +28,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <td th:text="${f.email}"></td>
                     <td th:text="${f.dataContratacao}"></td>                    
                     <td>
-                        <a  th:href="@{/perfil(id=${f.id})}">Editar</a>
+                        <a  th:href="@{/perfil(id=${f.id})}">Editar</a>                        
                     </td>
-                </tr>
+                </tr>  
+                <nav>
+               <a href="/criar"  > Criar Usuario</a>
+                <nav/>
         </table>
     </body>
 </html>

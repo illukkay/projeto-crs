@@ -27,6 +27,14 @@ public class FuncionarioService {
         return repository.lerId(id);
     }
     
+    public void salvar(FuncionarioBEAN funcionario) {
+    repository.salvar(funcionario);
+}
+    
+    public void criar(FuncionarioBEAN funcionario){
+    repository.criar(funcionario);
+    }
+    
     
 }
 
