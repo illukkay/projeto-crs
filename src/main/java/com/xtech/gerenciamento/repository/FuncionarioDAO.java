@@ -114,7 +114,7 @@ public class FuncionarioDAO {
            stmt.setDate(5, sl.getDataContratacao());
           
               
-           stmt.executeUpdate();
+           stmt.executeUpdate();   
             
         }catch (SQLException e){
            e.printStackTrace();

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Adicionar Funcionario</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <header>
+            <nav>
+            <a href="/funcionarios">Voltar</a>
+            </nav>
+        </header>
+        <main>
+            <h2>Adicionar Dados</h2>
+            
+            <form th:action="@{/adicionarnovo}"th:object="${id}" method="post">
+            <label> Nome:</label>
+            <input type="text" th:field="*{nome}" ><br />
+            <label> Cargo:</label>
+            <input type="text" th:field="*{cargo}" ><br />
+            <label>Departamento:</label>
+            <input type="text" th:field="*{departamento}" ><br />
+            <label>E-mail:</label>
+            <input type="email" th:field="*{email}" ><br />
+            <label>Data da Contratação:</label> 
+            <input type="date" th:field="*{dataContratacao}" ><br />
+            <button type="submit">Salvar</button>
+               
+            </form>
+        </main>
+        <table>
+            <tr>
+                <th> Id </th>
+                    <th> Nome </th>
+                    <th> Cargo </th>
+                    <th> Departamento </th>
+                    <th> Email </th>
+                    <th> Contratação </th>
+                  
+            </tr>
+            <tr  th:each="f : ${id}">  
+                    <td th:text="${f.id}"></td>
+                    <td th:text="${f.nome}"></td>
+                    <td th:text="${f.cargo}"></td>
+                    <td th:text="${f.departamento}"></td>
+                    <td th:text="${f.email}"></td>
+                    <td th:text="${f.dataContratacao}"></td>                    
+                   
+                </tr>
+        </table>
+    </body>
+</html>

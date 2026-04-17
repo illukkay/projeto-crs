@@ -39,14 +39,22 @@ public class FuncionarioController {
         return "perfil";    
     }
     
+     @GetMapping("/adicionarnovo")
+     public String adicionarnovo(Model model){
+         FuncionarioBEAN funcionario = new FuncionarioBEAN();
+         model.addAttribute("funcionario", funcionario);
+      return "adicionarnovo";   
+    }
+    
+    
     @PostMapping("/salvar")
     public String salvarDados(@ModelAttribute FuncionarioBEAN funcionario) {
         service.salvar(funcionario); 
         return "redirect:/funcionarios";
     }
    @PostMapping("/criar")
-    public String criarUsuario(@ModelAttribute FuncionarioBEAN cu) {
-        service.criar(cu); 
+    public String criarUsuario(@ModelAttribute FuncionarioBEAN criar) {
+        service.criar(criar); 
         return "redirect:/funcionarios";
     }
     
